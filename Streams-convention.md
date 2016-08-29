@@ -8,14 +8,17 @@ Source/readables:
 // sync source
 module.exports = function (options) {
   return function () {
-    return <buffer|null>
+    //return null to end
+    return buffer
   }
 }
 
 // async source
 module.exports = function (options) {
   return function (cb) {
-    cb(null, <buffer|null>)
+    //cb(null, null) to end
+    //cb(error) to throw error
+    cb(null, buffer)
   }
 }
 ```
@@ -26,14 +29,17 @@ Through/map:
 // sync through
 module.exports = function (options) {
   return function (buffer) {
-    return <buffer|null>
+    //return null to end
+    return buffer
   }
 }
 
 // async through
 module.exports = function (options) {
   return function (buffer, cb) {
-    cb(null, <buffer|null>)
+    //cb(null, null) to end
+    //cb(error) to throw error
+    cb(null, buffer)
   }
 }
 ```
@@ -45,6 +51,8 @@ Sink/destination/writable:
 module.exports = function (options) {
   return function (buffer) {
     // do stuff
+    // throw error
+    // or return null to end
   }
 }
 
@@ -52,7 +60,7 @@ module.exports = function (options) {
 module.exports = function (options) {
   return function (buffer, cb) {
     // do stuff
-    cb()
+    // how do we end or throw error here?
   }
 }
 ```
