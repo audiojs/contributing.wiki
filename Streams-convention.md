@@ -64,5 +64,3 @@ module.exports = function (options) {
   }
 }
 ```
-
-Returning null ends stream.
