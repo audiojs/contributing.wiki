@@ -7,7 +7,8 @@ Source/readables:
 ```js
 // sync source
 module.exports = function (options) {
-  return function read () {
+  //pass optional pre-created buffer to fill
+  return function read (buffer?) {
     //return null to end
     return buffer
   }
@@ -15,6 +16,7 @@ module.exports = function (options) {
 
 // async source
 module.exports = function (options) {
+  //pass null as a callback to indicate the end?
   return function read (cb) {
     //cb(null, null) to end
     //cb(error) to throw error
