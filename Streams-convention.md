@@ -7,8 +7,7 @@ Source/readables:
 ```js
 // sync source
 module.exports = function (options) {
-  //pass optional pre-created buffer to fill
-  return function read (buffer?) {
+  return function read () {
     //return null to end
     return buffer
   }
@@ -60,10 +59,17 @@ module.exports = function (options) {
 
 // async sink
 module.exports = function (options) {
-  return function write (buffer, cb) {
+  //do end routine
+  write.end = function () {}  
+
+  return write;
+
+  function write (buffer, cb) {
     // do stuff
     // how do we end or throw error here?
     cb(err|null, data|null);
   }
 }
 ```
+
+Note that returned runction may have `end` method defined to explicitly end stream. That is valid for all types of streams.
