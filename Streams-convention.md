@@ -7,7 +7,7 @@ Source/readables:
 ```js
 // sync source
 module.exports = function (options) {
-  return function () {
+  return function read () {
     //return null to end
     return buffer
   }
@@ -15,7 +15,7 @@ module.exports = function (options) {
 
 // async source
 module.exports = function (options) {
-  return function (cb) {
+  return function read (cb) {
     //cb(null, null) to end
     //cb(error) to throw error
     cb(null, buffer)
@@ -28,7 +28,7 @@ Through/map:
 ```js
 // sync through
 module.exports = function (options) {
-  return function (buffer) {
+  return function transform (buffer) {
     //return null to end
     return buffer
   }
@@ -36,7 +36,7 @@ module.exports = function (options) {
 
 // async through
 module.exports = function (options) {
-  return function (buffer, cb) {
+  return function transform (buffer, cb) {
     //cb(null, null) to end
     //cb(error) to throw error
     cb(null, buffer)
@@ -49,7 +49,7 @@ Sink/destination/writable:
 ```js
 // sync sink
 module.exports = function (options) {
-  return function (buffer) {
+  return function write (buffer) {
     // do stuff
     // throw error
     // or return null to end
@@ -58,9 +58,10 @@ module.exports = function (options) {
 
 // async sink
 module.exports = function (options) {
-  return function (buffer, cb) {
+  return function write (buffer, cb) {
     // do stuff
     // how do we end or throw error here?
+    cb(err|null, data|null);
   }
 }
 ```
