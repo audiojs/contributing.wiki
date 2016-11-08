@@ -66,8 +66,7 @@ module.exports = function (options) {
 
   function write (buffer, cb) {
     // do stuff
-    // how do we end or throw error here?
-    cb(err|null, data|null);
+    cb(err or null, data or null);
   }
 }
 ```
