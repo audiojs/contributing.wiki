@@ -4,7 +4,7 @@ Audio components provide function constructor as `main` export, `./stream.js` fo
 
 There are three generic possible types of streams, corresponding to notions of _data source_, _data transform_ and _data output_. In different stream worlds they are called differently, in _pull-streams_ that is _source_, _through_ and _sink_; in _classic streams_ that is _Readable_, _Transform_ and _Writable_.
 
-In _audiojs_ we use plain function as a default package exports, with the signatures described below. Because we can wrap any of these functions easily later in any stream interface.
+In _audiojs_ we use plain function as a default package exports, with the signatures described below. Because we can wrap any of these functions easily to any stream interface.
 
 ## Source/Readable:
 
