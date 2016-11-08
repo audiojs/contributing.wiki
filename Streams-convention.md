@@ -1,6 +1,6 @@
 From the [realtime streams discussion](https://github.com/audiojs/contributing/issues/18#issuecomment-243030042).
 
-Audio components provide functional factory as `main` export, `./stream.js` for [stream](https://nodejs.org/api/stream.html) interface and `./pull.js` for [pull-stream](https://github.com/pull-stream/pull-stream) interface.
+Audio components provide function constructor as `main` export, `./stream.js` for [stream](https://nodejs.org/api/stream.html) interface and `./pull.js` for [pull-stream](https://github.com/pull-stream/pull-stream) interface.
 
 Source/readables:
 
